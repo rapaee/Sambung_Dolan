@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sambung Dolan</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pk:#E36D98;--yl:#E7DD6A;--gr:#A0CB75;--tl:#10B183;--nv:#2B4789;--bg:#FFFCE6;--card:#fff;--ink:#2B4789;--mut:#5D6F9E;--bd:#2B4789;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101A38;--card:#1B2A55;--ink:#F4F6FF;--mut:#B4C0E6;--bd:#A0CB75}}
+:root[data-theme="dark"]{--bg:#101A38;--card:#1B2A55;--ink:#F4F6FF;--mut:#B4C0E6;--bd:#A0CB75}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Baloo 2","Trebuchet MS",system-ui,sans-serif;font-size:16px;line-height:1.3;overflow-x:hidden}
+h1,h2,h3{line-height:1;font-weight:800}button{font-family:inherit}
+.scene{position:relative;overflow:hidden;height:330px;background:linear-gradient(#8FD6F5,#E9F7D6 75%);--kw:84px}
+.scene.full{height:100vh;min-height:640px;--kw:128px}
+.sun{position:absolute;right:7%;top:-50px;width:170px;height:170px;border-radius:50%;background:var(--yl);box-shadow:0 0 0 18px #E7DD6A66,0 0 0 40px #E7DD6A33;animation:pulse 4s ease-in-out infinite}
+.cl{position:absolute;width:130px;height:44px;background:#fff;border-radius:44px;box-shadow:40px -14px 0 4px #fff,-24px -8px 0 -4px #fff;animation:drift 18s ease-in-out infinite alternate}
+.hill{position:absolute;left:-10%;right:-10%;bottom:12%;height:34%;background:#B7DB8E;border-radius:50% 50% 0 0}
+.grass{position:absolute;left:0;right:0;bottom:0;height:20%;background:linear-gradient(var(--gr),#7FB85A)}
+.fl{position:absolute;animation:fl 5s ease-in-out infinite;z-index:1}
+.kw{position:absolute;bottom:4%;z-index:3;transform:translateX(-50%)}.kw svg{width:var(--kw);overflow:visible;display:block}
+.a{transform-box:fill-box;transform-origin:50% 0}
+.run .l1,.run .a2{animation:sw .45s ease-in-out infinite alternate}.run .l2,.run .a1{animation:sw .45s ease-in-out infinite alternate-reverse}
+.l2s{transform-box:fill-box;transform-origin:50% 0;transform:rotate(-80deg)}
+.hop{animation:hp .7s ease-in-out infinite}.walk{animation:wk 1s ease-in-out infinite;transform-origin:50% 100%}
+.tug{animation:tg .8s ease-in-out infinite alternate;transform-origin:50% 100%;transform:rotate(-14deg)}
+.rope{transform-box:fill-box;transform-origin:50% 50%;animation:rp .7s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-35deg)}to{transform:rotate(35deg)}}
+@keyframes hp{50%{transform:translateY(-24px)}}@keyframes wk{25%{transform:rotate(5deg)}75%{transform:rotate(-5deg)}}
+@keyframes tg{to{transform:rotate(-7deg)}}@keyframes rp{to{transform:scaleY(-1)}}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(-10deg)}50%{transform:translateY(-20px) rotate(12deg)}}
+@keyframes pulse{50%{transform:scale(1.08)}}@keyframes drift{to{transform:translateX(60px)}}
+.bun{position:absolute;left:0;top:0;width:100%;height:46px;z-index:2}
+.mus{position:absolute;left:1.5%;bottom:17%;width:min(34vw,360px);z-index:2}
+.top{position:absolute;left:0;right:0;top:0;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;gap:12px}
+.lg{background:#fff;color:var(--pk);font-size:22px;font-weight:800;border-radius:24px;padding:6px 18px;line-height:.95;border:3px solid var(--nv);transform:rotate(-2deg)}
+.nvp{background:#fff;border:3px solid var(--nv);border-radius:99px;padding:4px 8px;display:flex;gap:4px}
+.nvp button{border:0;background:none;font-size:15px;font-weight:700;color:var(--nv);padding:6px 14px;border-radius:99px;cursor:pointer}.nvp button.on{background:var(--pk);color:#fff}
+.usr{background:#fff;color:var(--nv);border:3px solid var(--nv);border-radius:99px;padding:4px 6px 4px 14px;font-weight:700;display:flex;gap:8px;align-items:center}
+.rib{position:absolute;left:50%;top:84px;transform:translateX(-50%) rotate(-1deg);z-index:5;background:var(--yl);color:var(--nv);border:3px solid var(--nv);border-radius:18px;padding:10px 34px;text-align:center;box-shadow:5px 5px 0 var(--nv);max-width:90%}
+.rib h2{font-size:34px}.rib p{font-size:14px;font-weight:600}
+.hero{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;padding-top:26px;text-align:center;pointer-events:none}.hero>*{pointer-events:auto}
+.hero h1{font-size:clamp(54px,8vw,104px);color:var(--yl);text-shadow:4px 4px 0 var(--nv),-2px -2px 0 var(--nv),2px -2px 0 var(--nv),-2px 2px 0 var(--nv)}
+.hero h1 b{display:block}.hero h1 b+b{color:var(--pk);margin-top:-6px}
+.rb{background:var(--yl);color:var(--nv);border:3px solid var(--nv);padding:8px 28px;font-weight:700;max-width:640px;font-size:15px;border-radius:10px;margin:8px 0 14px}
+.pill{background:var(--pk);color:#fff;font-weight:800;font-size:20px;padding:6px 30px;border-radius:99px;border:3px solid #fff;transform:rotate(-2deg);position:relative;z-index:2;margin-bottom:-14px;box-shadow:0 4px 0 var(--nv)}
+.rc{display:flex;gap:18px;justify-content:center;padding:0 12px}
+.rcard{width:210px;border:3px solid var(--nv);border-radius:26px;padding:16px 12px 14px;color:var(--nv);position:relative;box-shadow:6px 6px 0 var(--nv);cursor:pointer;transition:transform .15s}
+.rcard:hover{transform:translateY(-8px) rotate(-1.5deg)}.rcard svg{width:62px;height:auto;overflow:visible}
+.rcard h3{font-size:19px;background:#ffffffcc;border-radius:14px;padding:6px;margin:6px 0}.rcard p{font-size:13px;font-weight:600;min-height:52px}
+.rcard.yl{background:var(--yl)}.rcard.pk{background:#F5B3CB}.rcard.gr{background:var(--gr)}
+.bd{position:absolute;right:10px;top:8px;font-size:30px;animation:fl 3s ease-in-out infinite}
+.ball{position:absolute;left:-40px;bottom:-40px;width:170px;height:170px;border-radius:50%;background:repeating-conic-gradient(#D9A441 0 18deg,#F4D283 0 36deg);border:4px solid #8B5E34;z-index:4;animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sign{position:absolute;right:20px;bottom:24px;z-index:4;background:#B9824A;color:#FFF3D6;border:4px solid #7A4E26;border-radius:10px;padding:10px 16px;max-width:210px;font-weight:800;transform:rotate(-6deg);font-size:15px}
+.main{position:relative;z-index:7;margin-top:-26px;background:var(--bg);border-radius:32px 32px 0 0;padding:28px 5vw 50px;min-height:50vh}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:var(--card);border:3px solid var(--bd);border-radius:20px;padding:16px;box-shadow:5px 5px 0 var(--bd)}
+.g .card:nth-child(odd){transform:rotate(-.6deg)}.g .card:nth-child(even){transform:rotate(.6deg)}
+.cl2{cursor:pointer;transition:transform .15s}.cl2:hover{transform:rotate(0) scale(1.03)!important}
+.btn{background:var(--pk);color:#fff;border:3px solid var(--nv);border-radius:14px;padding:8px 16px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--nv)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--nv)}.btn.t{background:var(--tl)}.btn.n{background:var(--nv)}.btn.y{background:var(--yl);color:var(--nv)}.btn.gr{background:var(--gr);color:var(--nv)}.btn.sm{padding:4px 12px;font-size:13px}.btn.w{width:100%}
+input,textarea{width:100%;padding:10px 14px;border:3px solid var(--bd);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;margin-bottom:10px}
+label{font-weight:700;font-size:14px;display:block;margin-bottom:2px}
+.thumb{height:100px;border-radius:14px;display:grid;place-items:center;font-size:50px;margin-bottom:8px;border:2px solid var(--nv);position:relative;overflow:hidden}.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.up{position:absolute;right:6px;bottom:6px;background:#fff;color:#2B4789;border:2px solid #2B4789;border-radius:99px;padding:0 8px;font-size:13px;font-weight:700;cursor:pointer;z-index:2}
+.chip{display:inline-block;font-size:12px;font-weight:800;padding:1px 10px;border-radius:99px;border:2px solid var(--nv);color:var(--nv);background:var(--yl)}.chip.ok{background:var(--gr)}.chip.nw{background:var(--pk);color:#fff}
+.row{display:flex;gap:10px;align-items:center}.sp{justify-content:space-between}.mut{color:var(--mut);font-size:14px}
+.bar{height:16px;background:#E7DD6A66;border:2px solid var(--bd);border-radius:99px;overflow:hidden;margin-top:6px}.bar div{height:100%;background:var(--pk)}
+.two{display:grid;grid-template-columns:1fr 1.4fr;gap:22px;align-items:start}
+.back{background:none;border:0;color:var(--mut);font:inherit;font-weight:700;cursor:pointer;margin-bottom:10px}
+.toast{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--nv);color:#fff;padding:10px 20px;border-radius:14px;z-index:99;font-weight:700}
+.conf{position:fixed;top:-40px;font-size:26px;animation:fall 2.2s linear forwards;pointer-events:none;z-index:98}
+@keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
+@media(max-width:820px){.rc{flex-direction:column;align-items:center}.two{grid-template-columns:1fr}.nvp{display:none}.scene.full{min-height:1000px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const P=["#E36D98","#E7DD6A","#A0CB75","#10B183"],$=s=>document.querySelector(s),rp=n=>"Rp"+n.toLocaleString("id-ID");
+const SK="#F2C29B",HA="#3B2A20";
+function kid(t,c){const hd=`<circle cx="30" cy="20" r="10" fill="${SK}"/><path d="M20 18a10 10 0 0 1 20 0z" fill="${HA}"/><circle cx="26" cy="21" r="1.3"/><circle cx="34" cy="21" r="1.3"/><path d="M27 25q3 3 6 0" stroke="#B5533C" fill="none" stroke-width="1.4"/>`;
+const bd=`<rect x="19" y="30" width="22" height="24" rx="8" fill="${c}"/>`;
+const ar=`<rect class="a a1" x="11" y="32" width="7" height="20" rx="3.5" fill="${SK}"/><rect class="a a2" x="42" y="32" width="7" height="20" rx="3.5" fill="${SK}"/>`;
+const lg=(x="")=>`<rect class="a l1" x="21" y="52" width="8" height="26" rx="4" fill="#2B4789"/><rect class="a l2 ${x}" x="31" y="52" width="8" height="26" rx="4" fill="#2B4789"/>`;
+const V=h=>`viewBox="0 0 60 ${h}"`;
+if(t=="e")return `<svg ${V(120)}><g class="walk"><rect x="21" y="40" width="4" height="78" fill="#8B5E34"/><rect x="35" y="40" width="4" height="78" fill="#8B5E34"/><rect x="18" y="76" width="10" height="4" fill="#8B5E34"/><rect x="32" y="76" width="10" height="4" fill="#8B5E34"/>${lg()}${bd}${ar}${hd}</g></svg>`;
+if(t=="k")return `<svg ${V(80)}><g class="hop"><path d="M16 54h28l4 26H12z" fill="#D9A441"/>${bd}${ar}${hd}</g></svg>`;
+if(t=="n")return `<svg ${V(80)}><g class="hop">${lg("l2s")}${bd}${ar}${hd}</g></svg>`;
+if(t=="t")return `<svg ${V(80)}><g class="hop">${lg()}${bd}${ar}${hd}<ellipse class="rope" cx="30" cy="44" rx="30" ry="38" fill="none" stroke="#E36D98" stroke-width="3"/></g></svg>`;
+if(t=="u")return `<svg ${V(80)}><g class="tug"><rect x="-50" y="42" width="160" height="4" fill="#C9A15B"/>${lg()}${bd}${ar}${hd}</g></svg>`;
+return `<svg ${V(80)}><g class="run">${lg()}${bd}${ar}${hd}</g></svg>`}
+function crowd(s,a,b){const n=s.length;return s.split("").map((t,i)=>`<div class="kw" style="left:${n>1?a+(b-a)*i/(n-1):(a+b)/2}%;${i%2&&t=="u"?"transform:translateX(-50%) scaleX(-1)":""}">${kid(t,P[(i+(t=="r"?0:2))%4])}</div>`).join("")}
+const FL=["🪁","🏸","🥍","🎋","🪀","🏐"];
+const fls=n=>Array.from({length:n},(_,i)=>`<span class="fl" style="left:${(i*37+10)%88}%;top:${(i*23+14)%42}%;font-size:${46+i%3*16}px;animation-delay:${i*.6}s">${FL[(i+n)%6]}</span>`).join("");
+function bun(){let s="";for(let i=0;i<16;i++){const x=10+i*20,t=x/320,y=2+40*t*(1-t);s+=`<path d="M${x-8} ${y}h16l-8 15z" fill="${[P[0],P[1],P[2],"#2B4789"][i%4]}"/>`}return `<svg class="bun" viewBox="0 0 320 46" preserveAspectRatio="none"><path d="M0 2Q160 42 320 2" stroke="#2B4789" fill="none" stroke-width="1.5"/>${s}</svg>`}
+function mus(){let c="";for(let i=0;i<6;i++)c+=`<rect x="${24+i*28}" y="72" width="8" height="48" fill="#FFF6E0"/>`;return `<svg class="mus" viewBox="0 0 200 135"><line x1="188" y1="4" x2="188" y2="60" stroke="#777" stroke-width="2"/><path d="M188 4h22v8h-22z" fill="#E33"/><path d="M188 12h22v8h-22z" fill="#fff"/><rect x="10" y="48" width="180" height="87" fill="#E8D5B0"/><path d="M0 50L100 14l100 36z" fill="#C9A878"/><rect x="38" y="56" width="124" height="16" fill="#FFF6E0"/><text x="100" y="68" font-size="9" font-weight="800" text-anchor="middle" fill="#2B4789">MUSEUM OLAHRAGA SURABAYA</text>${c}<rect x="86" y="96" width="28" height="39" fill="#2B4789"/></svg>`}
+function sc(o){return `<div class="scene ${o.full?"full":""}"><div class="sun"></div><span class="cl" style="left:10%;top:16%"></span><span class="cl" style="left:58%;top:24%;transform:scale(.7)"></span>${bun()}${fls(o.fl||5)}${o.m?mus():""}<div class="hill"></div><div class="grass"></div>${o.crowds.map(c=>crowd(...c)).join("")}${o.html||""}</div>`}
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+function boom(n=30){const E=["🎉","⭐","🎈","✨","🌈","🏅"];for(let i=0;i<n;i++){const d=document.createElement("div");d.className="conf";d.textContent=E[i%6];d.style.left=Math.random()*100+"vw";d.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),3000)}}
+const S={screen:"login",role:null,tab:"c",name:"",open:null,img:{},pend:null,
+challenges:[{id:1,e:"🎋",n:"Egrang Bambu",d:"Buat egrang dari bambu bekas, lalu berjalan 10 langkah. Rekam videonya!",pt:50,done:false,col:P[1]},{id:2,e:"🪨",n:"Engklek Kreatif",d:"Gambar petak engklek di halaman sekolah dan ajak 3 teman bermain.",pt:30,done:true,col:P[0]},{id:3,e:"🏃",n:"Gobak Sodor Tim",d:"Mainkan gobak sodor 2 tim, foto formasi penjaga garis.",pt:40,done:false,col:P[2]},{id:4,e:"🎒",n:"Balap Karung",d:"Lomba balap karung 15 meter, catat juara di timmu.",pt:35,done:false,col:P[3]}],
+karya:[{id:1,by:"Tim Kancil",t:"Egrang pertamaku!",e:"🎋",like:24,ok:true,col:P[1]},{id:2,by:"Tim Suroboyo",t:"Engklek di halaman sekolah",e:"🪨",like:18,ok:true,col:P[0]},{id:3,by:"Tim Bonek",t:"Gobak sodor seru banget",e:"🏃",like:31,ok:true,col:P[2]},{id:4,by:"Tim Cak Cuk",t:"Balap karung juara 1",e:"🎒",like:9,ok:false,col:P[3]}],
+posts:[{u:"Bu Sari",t:"Ada yang tahu tempat beli bakiak kayu untuk anak SD? Mau bikin acara 17-an.",c:["Coba cek Lapak ya, Bu!"],like:5},{u:"Pak Dimas",t:"Minggu depan ada latihan gobak sodor di Taman Bungkul, ayo gabung.",c:[],like:12}],
+lapak:[{id:1,e:"🎋",n:"Egrang Bambu Anak",p:45000,s:"Pak Joko, Wonokromo",ok:true},{id:2,e:"👡",n:"Bakiak Kayu 4 Orang",p:85000,s:"Bu Ratna, Rungkut",ok:true},{id:3,e:"🪀",n:"Gasing Kayu Jati",p:25000,s:"Mas Anto, Gubeng",ok:true},{id:4,e:"🎒",n:"Karung Lomba (5 pcs)",p:30000,s:"Toko Maju, Tambaksari",ok:false}]};
+function go(o){Object.assign(S,o);render()}
+function rd(f,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,700/im.width),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.8))};im.src=r.result};r.readAsDataURL(f)}
+function upl(k,el){if(!el.files[0])return;rd(el.files[0],d=>{S.img[k]=d;const y=scrollY;render();scrollTo(0,y)})}
+function pend(el){if(!el.files[0])return;rd(el.files[0],d=>{S.pend=d;toast("Foto dipilih ✓")})}
+function ph(k,e,col,h=100,alt){const src=S.img[k]||S.img[alt];return `<div class="thumb" style="background:${col};height:${h}px;font-size:${h>120?84:50}px">${src?`<img src="${src}" alt="">`:`<span>${e}</span>`}<label class="up" onclick="event.stopPropagation()">📷 Foto<input type="file" accept="image/*" hidden onchange="upl('${k}',this)"></label></div>`}
+/* LOGIN */
+function lscene(inner){return sc({full:1,m:1,fl:6,crowds:[["enrk",14,30],["ukurn",68,99]],html:`<div class="hero"><h1><b>Sambung</b><b>Dolan</b></h1><div class="rb">Inovasi Estafet Budaya Berbasis Web Interaktif untuk Melestarikan Olahraga Tradisional dari Museum Olahraga Surabaya ke Lapangan.</div>${inner}</div><div class="ball"></div><div class="sign">Lestarikan Olahraga Tradisional, Raih Masa Depan Bersama!</div>`})}
+function login(){const C=[["k","yl","🚩","Login sebagai Kelompok","Akses challenge official dari Museum!","y","k"],["p","pk","💬","Login Pribadi","Nikmati karya anak, bergabung dengan komunitas, dan jelajahi lapak!","","t"],["o","gr","💻","Login sebagai Pihak Official","Kelola website dan akses fitur khusus.","t","r"]];
+return lscene(`<div class="pill">Masuk ke Sambung Dolan!</div><div class="rc">${C.map(c=>`<div class="rcard ${c[1]}" onclick="go({screen:'form',role:'${c[0]}'})"><span class="bd">${c[2]}</span>${kid(c[6],P[c[0]=="k"?0:c[0]=="p"?3:1])}<h3>${c[3]}</h3><p>${c[4]}</p><button class="btn ${c[5]} sm">Masuk →</button></div>`).join("")}</div>`)}
+function form(){const r={k:["Login Kelompok","Nama kelompok","Kode kunjungan (dari tiket museum)","y"],p:["Login Pribadi","Nama lengkap","Email",""],o:["Login Official","Nama pengelola","Kode akses admin","t"]}[S.role];
+return lscene(`<div class="card" style="width:min(380px,92vw);text-align:left;margin-top:6px"><button class="back" onclick="go({screen:'login'})">← Kembali</button><h2 style="font-size:28px;margin-bottom:12px">${r[0]}</h2><label>${r[1]}</label><input id="f1" placeholder="${r[1]}"><label>${r[2]}</label><input id="f2" ${S.role=="o"?'type="password"':""} placeholder="${r[2]}"><button class="btn ${r[3]} w" onclick="doLogin()">Masuk 🚀</button></div>`)}
+function doLogin(){S.name=$("#f1").value.trim()||{k:"Tim Kancil",p:"Warga Surabaya",o:"Admin Museum"}[S.role];go({screen:"home",tab:S.role=="o"?"d":S.role=="k"?"c":"a",open:null});boom(20)}
+/* APP */
+function app(items,t,s,set,body){const nv=items.map(([k,l])=>`<button class="${S.tab==k?"on":""}" onclick="go({tab:'${k}',open:null})">${l}</button>`).join("");
+return sc({crowds:[[set,4,96]],html:`<div class="top"><div class="lg">Sambung<br>Dolan</div><nav class="nvp">${nv}</nav><div class="usr">🙂 ${S.name}<button class="btn sm" onclick="go({screen:'login',role:null})">Keluar</button></div></div><div class="rib"><h2>${t}</h2><p>${s}</p></div>`})+`<main class="main">${body}</main>`}
+function kel(){const done=S.challenges.filter(c=>c.done),pts=done.reduce((a,c)=>a+c.pt,0),lv=pts>=120?"Raja Lapangan":pts>=60?"Jagoan Dolan":"Pemain Cilik",N=[["c","Challenge"],["k","Karya"],["b","Lencana"]];
+if(S.tab=="c"){if(S.open){const c=S.challenges.find(x=>x.id==S.open);return app(N,c.n+" "+c.e,"+"+c.pt+" poin dari Museum Olahraga","enrtu",`<button class="back" onclick="go({open:null})">← Semua challenge</button><div class="two"><div class="card">${ph("c"+c.id,c.e,c.col,170)}<b style="font-size:20px">${c.n}</b></div><div class="card"><p style="margin-bottom:14px;font-size:18px">${c.d}</p>${c.done?'<span class="chip ok">Selesai ✓</span>':`<label>Caption karya</label><textarea rows="3" id="cap" placeholder="Ceritakan serunya..."></textarea><div class="row"><label class="btn n">📷 Unggah foto<input type="file" accept="image/*" hidden onchange="pend(this)"></label><button class="btn" onclick="submitC(${c.id})">Kirim ke Museum 🚀</button></div>`}</div></div>`)}
+return app(N,"Halo, "+S.name+"!","Selesaikan challenge, kumpulkan poin","enrukt",`<div class="card" style="margin-bottom:22px;background:var(--yl);color:#2B4789"><div class="row sp"><b style="font-size:20px">Level: ${lv} ⭐</b><b style="font-size:26px">${pts} poin</b></div><div class="bar"><div style="width:${done.length/S.challenges.length*100}%"></div></div><div style="font-size:14px">${done.length} dari ${S.challenges.length} challenge selesai</div></div><div class="g">${S.challenges.map(c=>`<div class="card cl2" onclick="go({open:${c.id}})">${ph("c"+c.id,c.e,c.col)}<div class="row sp"><b style="font-size:19px">${c.n}</b>${c.done?'<span class="chip ok">✓</span>':'<span class="chip nw">Baru!</span>'}</div><div class="mut">+${c.pt} poin</div></div>`).join("")}</div>`)}
+if(S.tab=="k")return app(N,"Karya Kami","Hasil challenge kelompokmu","ktkut",`<div class="g">${S.karya.filter(k=>k.by==S.name||k.by=="Tim Kancil").map(k=>`<div class="card">${ph("k"+k.id,k.e,k.col,100,"c"+(k.cid||k.id))}<b>${k.t}</b><div class="row sp"><span class="mut">${k.by}</span><span class="chip ${k.ok?"ok":""}">${k.ok?"Tayang":"Menunggu review"}</span></div></div>`).join("")}</div>`);
+return app(N,"Lencana","Penghargaan kelompokmu","rnerk",`<div class="g">${[["🥇","Pemula Dolan",pts>=30,P[1]],["🎋","Jagoan Egrang",S.challenges[0].done,P[2]],["🏅","Raja Lapangan",pts>=120,P[3]],["🌟","Duta Budaya",pts>=150,P[0]]].map(b=>`<div class="card" style="text-align:center;background:${b[2]?b[3]:"var(--card)"};color:${b[2]?"#2B4789":"var(--ink)"};opacity:${b[2]?1:.5}"><div style="font-size:60px">${b[0]}</div><b>${b[1]}</b><div style="font-size:13px">${b[2]?"Terbuka!":"Terkunci"}</div></div>`).join("")}</div>`)}
+function submitC(id){const c=S.challenges.find(c=>c.id==id);c.done=true;const nid=Date.now();if(S.pend)S.img["k"+nid]=S.pend;S.pend=null;S.karya.unshift({id:nid,cid:c.id,by:S.name,t:$("#cap").value||"Karya baru",e:c.e,like:0,ok:false,col:c.col});boom();toast("Hore! Terkirim, menunggu review museum");go({open:null})}
+function pri(){const N=[["a","Karya Anak"],["m","Komunitas"],["l","Lapak"]];
+if(S.tab=="a")return app(N,"Karya Anak","Hasil estafet budaya dari lapangan","krntu",`<div class="g">${S.karya.filter(k=>k.ok).map(k=>`<div class="card">${ph("k"+k.id,k.e,k.col,100,"c"+(k.cid||k.id))}<b>${k.t}</b><div class="mut">${k.by}</div><button class="btn sm" style="margin-top:8px" onclick="like(${k.id})">❤ ${k.like}</button></div>`).join("")}</div>`);
+if(S.tab=="m")return app(N,"Komunitas","Berbagi dan berdiskusi","rutnk",`<div class="two"><div class="card"><b style="font-size:20px">Ada cerita apa?</b><textarea id="np" rows="3" placeholder="Tulis sesuatu untuk komunitas..." style="margin-top:8px"></textarea><button class="btn t" onclick="post()">Kirim 📣</button></div><div>${S.posts.map((p,i)=>`<div class="card" style="margin-bottom:16px"><div class="row"><span style="font-size:28px">🙂</span><b>${p.u}</b></div><p style="margin:8px 0">${p.t}</p>${p.c.map(c=>`<div class="mut" style="padding:6px 12px;background:var(--bg);border-radius:12px;margin-bottom:4px">${c}</div>`).join("")}<div class="row" style="margin-top:8px"><button class="btn sm" onclick="S.posts[${i}].like++;render()">❤ ${p.like}</button><input id="c${i}" placeholder="Balas..." style="margin:0"><button class="btn n sm" onclick="reply(${i})">➤</button></div></div>`).join("")}</div></div>`);
+return app(N,"Lapak Dolan","Jual beli perlengkapan tradisional","entkr",`<div class="two"><div class="card"><b style="font-size:20px">Jual dagangan 🏷️</b><label style="margin-top:8px">Nama barang</label><input id="ln"><label>Harga (Rp)</label><input id="lp" type="number"><label class="btn n sm" style="display:inline-block;margin-bottom:10px">📷 Foto barang<input type="file" accept="image/*" hidden onchange="pend(this)"></label><button class="btn gr w" onclick="sell()">Ajukan ke Lapak</button><div class="mut" style="margin-top:8px">Barang tayang setelah diverifikasi official.</div></div><div class="g">${S.lapak.filter(l=>l.ok).map(l=>`<div class="card">${ph("l"+l.id,l.e,"var(--yl)")}<b>${l.n}</b><div style="font-size:20px;font-weight:800">${rp(l.p)}</div><div class="mut">${l.s}</div><button class="btn t sm w" style="margin-top:8px" onclick="toast('Chat ke penjual dibuka (demo)')">Hubungi</button></div>`).join("")}</div></div>`)}
+function like(id){S.karya.find(k=>k.id==id).like++;render();boom(6)}
+function post(){const v=$("#np").value.trim();if(!v)return;S.posts.unshift({u:S.name,t:v,c:[],like:0});render()}
+function reply(i){const v=$("#c"+i).value.trim();if(!v)return;S.posts[i].c.push(S.name+": "+v);render()}
+function sell(){const n=$("#ln").value.trim(),p=+$("#lp").value;if(!n||!p)return toast("Lengkapi data dulu ya");const nid=Date.now();if(S.pend)S.img["l"+nid]=S.pend;S.pend=null;S.lapak.push({id:nid,e:"📦",n,p,s:S.name,ok:false});toast("Diajukan, menunggu verifikasi");$("#ln").value="";$("#lp").value=""}
+function off(){const pk=S.karya.filter(k=>!k.ok),pl=S.lapak.filter(l=>!l.ok),N=[["d","Dasbor"],["h","Challenge"],["r","Moderasi"]];
+if(S.tab=="d")return app(N,"Dasbor Official","Selamat bertugas, "+S.name,"urnkt",`<div class="g" style="margin-bottom:22px">${[[S.challenges.length,"Challenge aktif",P[1]],[S.karya.length,"Total karya",P[3]],[pk.length,"Karya perlu review",P[0]],[pl.length,"Lapak perlu verifikasi",P[2]]].map(s=>`<div class="card" style="background:${s[2]};color:#2B4789"><b style="font-size:44px;display:block">${s[0]}</b>${s[1]}</div>`).join("")}</div><div class="card"><b style="font-size:20px">Partisipasi per olahraga</b>${[["Egrang",80],["Gobak Sodor",65],["Engklek",50],["Balap Karung",35]].map(a=>`<div class="row sp" style="margin-top:12px"><span>${a[0]}</span><span>${a[1]}%</span></div><div class="bar"><div style="width:${a[1]}%"></div></div>`).join("")}</div>`);
+if(S.tab=="h")return app(N,"Kelola Challenge","Tambah tantangan dari koleksi museum","enrtu",`<div class="two"><div class="card"><label>Nama olahraga</label><input id="cn"><label>Deskripsi tantangan</label><textarea id="cd" rows="3"></textarea><label>Poin</label><input id="cp" type="number" value="30"><button class="btn w" onclick="addC()">Terbitkan Challenge 🚀</button></div><div>${S.challenges.map(c=>`<div class="card row sp" style="margin-bottom:14px"><span style="font-size:18px">${c.e} <b>${c.n}</b></span><button class="btn n sm" onclick="S.challenges=S.challenges.filter(x=>x.id!=${c.id});render()">Hapus</button></div>`).join("")}</div></div>`);
+const q=(a,t,ok,no)=>a.map(x=>`<div class="card" style="margin-bottom:14px"><b>${x.e} ${x.t||x.n}</b><div class="mut">${x.by||rp(x.p)+" · "+x.s}</div><div class="row" style="margin-top:8px"><button class="btn gr sm" onclick="${ok(x)}">${t}</button><button class="btn n sm" onclick="${no(x)}">Tolak</button></div></div>`).join("")||'<p class="mut">Tidak ada antrean 🎉</p>';
+return app(N,"Moderasi","Review karya, lapak, dan komunitas","kurnt",`<div class="two" style="grid-template-columns:1fr 1fr 1fr"><div><h3 style="margin-bottom:12px">Karya menunggu</h3>${q(pk,"Setujui",x=>`S.karya.find(k=>k.id==${x.id}).ok=true;render();boom(14)`,x=>`S.karya=S.karya.filter(k=>k.id!=${x.id});render()`)}</div><div><h3 style="margin-bottom:12px">Lapak menunggu</h3>${q(pl,"Verifikasi",x=>`S.lapak.find(k=>k.id==${x.id}).ok=true;render();boom(14)`,x=>`S.lapak=S.lapak.filter(k=>k.id!=${x.id});render()`)}</div><div><h3 style="margin-bottom:12px">Komunitas</h3>${S.posts.map((p,i)=>`<div class="card" style="margin-bottom:14px"><b>${p.u}</b><p>${p.t}</p><button class="btn n sm" onclick="S.posts.splice(${i},1);render()">Hapus</button></div>`).join("")}</div></div>`)}
+function addC(){const n=$("#cn").value.trim();if(!n)return toast("Isi nama dulu ya");S.challenges.push({id:Date.now(),e:"🎯",n,d:$("#cd").value||"Tantangan baru dari museum.",pt:+$("#cp").value||30,done:false,col:P[1]});boom(14);toast("Challenge terbit!");render()}
+function render(){$("#app").innerHTML=S.screen=="login"?login():S.screen=="form"?form():S.role=="k"?kel():S.role=="p"?pri():off();window.scrollTo(0,0)}
+render();
+</script>
+</body>
+</html>
